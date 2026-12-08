@@ -122,4 +122,134 @@ body::after {
   .sidenav ul { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .sidenav li { margin-bottom: 0; }
   .sidenav a { font-size: 12px; }
-  .shell {
+  .shell { padding-top: 150px; }
+}
+
+/* ---------- LAYOUT ---------- */
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 34px;
+}
+.crumb a {
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.crumb a:hover { color: var(--ink); }
+.crumb span.sep { color: var(--ink-faint); }
+.crumb span.here { color: var(--ink-dimmer); }
+.page-head { margin-bottom: 36px; text-align: left; }
+.page-title {
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  text-transform: uppercase;
+  display: inline-block;
+}
+.page-title::after {
+  content: '_';
+  color: var(--ink-dimmer);
+  animation: blink 1.4s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
+
+/* ---------- INFO BOX ---------- */
+.box {
+  background: rgba(4,4,4,0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line-soft);
+  border-left: 2px solid var(--line-strong);
+  padding: 26px 28px;
+  margin-bottom: 16px;
+  line-height: 1.7;
+  font-size: 13px;
+  color: var(--ink-dim);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  overflow-wrap: break-word;
+}
+.box:hover {
+  border-left-color: #ffffff;
+  box-shadow: -4px 0 24px rgba(255,255,255,0.05);
+}
+.box h2 {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+.box h2::before { content: '// '; color: var(--ink-faint); }
+.box p + p { margin-top: 12px; }
+.box b, .box strong { color: var(--ink); font-weight: 700; }
+
+footer, .footer {
+  margin-top: 56px;
+  font-size: 9px;
+  color: var(--ink-faint);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: left;
+}
+footer a, .footer a {
+  color: var(--ink-dimmer);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+footer a:hover, .footer a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="art-bg" aria-hidden="true">
+<pre>PASTE YOUR EXISTING ASCII ART HERE</pre>
+</div>
+
+<nav class="sidenav" id="sidenav">
+  <ul>
+    <li><a href="/pages" class="active">Pages</a></li>
+    <li><a href="/pages/watched">Watched</a></li>
+    <li><a href="/pages/games">Games</a></li>
+    <li><a href="/pages/ocean">Ocean</a></li>
+    <li><a href="/pages/environment">Environment</a></li>
+    <li><a href="/pages/ai">AI</a></li>
+    <li><a href="/pages/achievements">Achievements</a></li>
+    <li><a href="/pages/psychology">Psychology</a></li>
+    <li><a href="/pages/religion">Religion</a></li>
+    <li><a href="/pages/badge">Active Developer Badge</a></li>
+  </ul>
+</nav>
+
+<div class="shell">
+  <nav class="crumb">
+    <a href="/">conicey</a><span class="sep">/</span><span class="here">pages</span>
+  </nav>
+  <div class="page-head">
+    <h1 class="page-title">Pages</h1>
+  </div>
+
+  <div class="box">
+    <h2>About Pages</h2>
+    <p><strong>Pages is the hub for everything that doesn't fit in my portfolio.</strong> It's where I keep my interests, opinions and personal records in one place.</p>
+    <p>Some pages are lists, like <b>Watched</b> and <b>Games</b>, which cover what I've been watching and playing. Others are blog-style forums on topics I care about, such as the <b>Ocean</b>, the <b>Environment</b>, <b>AI</b>, <b>Psychology</b> and <b>Religion</b>. <b>Achievements</b> is my hall of fame, and the <b>Active Developer Badge</b> page holds a tutorial that has since expired.</p>
+    <p>Use the menu on the left to jump to any page.</p>
+  </div>
+
+  <footer>&copy; conicey</footer>
+</div>
+</body>
+</html>
