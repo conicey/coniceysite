@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conicey • Environment</title>
+<link rel="canonical" href="https://conicey.com/pages/environment">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap');
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --bg: #000000;
   --ink: #f1f1ee;
@@ -49,6 +50,61 @@ body::after {
   pointer-events: none;
   z-index: 0;
 }
+
+/* ---------- SIDE NAV ---------- */
+.sidenav {
+  position: fixed;
+  top: 50%;
+  left: 44px;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 210px;
+  pointer-events: none;
+}
+.sidenav * { pointer-events: auto; }
+.sidenav ul { list-style: none; }
+.sidenav li { margin-bottom: 15px; }
+.sidenav a {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  color: var(--ink-dimmer);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.sidenav a::before {
+  content: '\2013';
+  color: var(--ink-faint);
+  transition: color 0.2s ease;
+}
+.sidenav a:hover {
+  color: var(--ink-dim);
+  transform: translateX(2px);
+}
+.sidenav a.active { color: var(--ink); }
+.sidenav a.active::before {
+  content: '\2014\2014';
+  color: var(--ink);
+  letter-spacing: -2px;
+}
+@media (max-width: 780px) {
+  .sidenav {
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    transform: none;
+    width: auto;
+  }
+  .sidenav ul { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .sidenav li { margin-bottom: 0; }
+  .sidenav a { font-size: 12px; }
+  .shell { padding-top: 150px; }
+}
+
+/* ---------- LAYOUT ---------- */
 .shell {
   position: relative;
   z-index: 1;
@@ -144,9 +200,25 @@ footer a:hover { color: var(--ink); }
 </style>
 </head>
 <body>
+
+<nav class="sidenav" id="sidenav">
+  <ul>
+    <li><a href="/pages">Pages</a></li>
+    <li><a href="/pages/watched">Watched</a></li>
+    <li><a href="/pages/games">Games</a></li>
+    <li><a href="/pages/ocean">Ocean</a></li>
+    <li><a href="/pages/environment" class="active">Environment</a></li>
+    <li><a href="/pages/ai">AI</a></li>
+    <li><a href="/pages/achievements">Achievements</a></li>
+    <li><a href="/pages/psychology">Psychology</a></li>
+    <li><a href="/pages/religion">Religion</a></li>
+    <li><a href="/pages/badge">Active Developer Badge</a></li>
+  </ul>
+</nav>
+
 <div class="shell">
   <nav class="crumb">
-    <a href="/">conicey</a><span class="sep">/</span><span class="here">environment</span>
+    <a href="/">conicey</a><span class="sep">/</span><a href="/pages">pages</a><span class="sep">/</span><span class="here">environment</span>
   </nav>
   <div class="page-head">
     <h1 class="page-title">Environment</h1>
