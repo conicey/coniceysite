@@ -133,6 +133,9 @@ body::after {
   max-width: 900px;
   margin: 0 auto;
   padding: 48px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 .crumb {
   display: flex;
@@ -222,7 +225,7 @@ body::after {
 .box a { color: #cfcfd4; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: break-word; word-break: break-word; }
 .box a:hover { color: var(--ink); }
 footer, .footer {
-  margin-top: 56px;
+  margin-top: auto;
   font-size: 9px;
   color: var(--ink-faint);
   letter-spacing: 2px;
@@ -361,7 +364,7 @@ footer a:hover, .footer a:hover { color: var(--ink); }
     <div class="hero-topline">conicey — next gen multidisciplinary</div>
     <p class="hero-body"><strong>Building the future while everyone else catches up.</strong> This is the central hub for my work.</p>
   </section>
-  <div class="nav-label">portfolio navigation</div>
+  <div class="nav-label">Use the menu on the left to jump to any page.</div>
   <footer>&copy; 2025 conicey · <a href="https://conicey.com">return to main site</a></footer>
 </div>
 </body>
